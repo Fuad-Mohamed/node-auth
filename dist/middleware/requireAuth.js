@@ -35,9 +35,7 @@ async function loadAuthUser(req) {
 async function requireAuth(req, res, next) {
     const authUser = await loadAuthUser(req);
     if (!authUser) {
-        return res
-            .status(401)
-            .json({ message: "Please log in to continue." });
+        return res.status(401).json({ message: "Please log in to continue." });
     }
     const authReq = req;
     authReq.user = authUser;

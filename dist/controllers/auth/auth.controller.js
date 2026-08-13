@@ -147,7 +147,9 @@ async function verifyEmailHandler(req, res) {
         }
         user.isEmailVerified = true;
         await user.save();
-        return res.json({ message: "Your email has been verified successfully. You can log in now." });
+        return res.json({
+            message: "Your email has been verified successfully. You can log in now.",
+        });
     }
     catch (err) {
         console.log(err);
@@ -175,12 +177,16 @@ async function loginHandler(req, res) {
         }
         const ok = await (0, hash_1.checkPassword)(password, user.passwordHash);
         if (!ok) {
-            return res.status(400).json({ message: "Incorrect password. Please try again." });
+            return res
+                .status(400)
+                .json({ message: "Incorrect password. Please try again." });
         }
         if (!user.isEmailVerified) {
             return res
                 .status(403)
-                .json({ message: "Please verify your email address before signing in." });
+                .json({
+                message: "Please verify your email address before signing in.",
+            });
         }
         if (user.twoFactorEnabled) {
             if (!twoFactorCode || typeof twoFactorCode !== "string") {
@@ -238,10 +244,18 @@ async function refreshHandler(req, res) {
         const payload = (0, token_1.verifyRefreshToken)(token);
         const user = await user_model_1.User.findById(payload.sub);
         if (!user) {
-            return res.status(401).json({ message: "We could not find your account. Please log in again." });
+            return res
+                .status(401)
+                .json({
+                message: "We could not find your account. Please log in again.",
+            });
         }
         if (user.tokenVersion !== payload.tokenVersion) {
-            return res.status(401).json({ message: "Your session is no longer valid. Please sign in again." });
+            return res
+                .status(401)
+                .json({
+                message: "Your session is no longer valid. Please sign in again.",
+            });
         }
         const newAccessToken = (0, token_1.createAccessToken)(user.id, user.role, user.tokenVersion);
         const newRefreshToken = (0, token_1.createRefreshToken)(user.id, user.tokenVersion);
@@ -278,7 +292,9 @@ async function logoutHandler(_req, res) {
 async function forgotPasswordHandler(req, res) {
     const { email } = req.body;
     if (!email) {
-        return res.status(400).json({ message: "Please enter your email address." });
+        return res
+            .status(400)
+            .json({ message: "Please enter your email address." });
     }
     const normalizedEmail = email.toLowerCase().trim();
     try {
