@@ -1,0 +1,7 @@
+.auth-panel {
+  padding-top: 20px;
+}
+
+.form-row.between {
+  justify-content: space-between;
+}

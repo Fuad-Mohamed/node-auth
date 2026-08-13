@@ -1,0 +1,23 @@
+<section class="auth-panel">
+  <div class="auth-card narrow">
+    <h1>Email verification</h1>
+    <p class="muted">Verify your email address to complete setup.</p>
+
+    <form action="/auth/verify-email" method="GET" class="auth-form">
+      <div class="field-group">
+        <label for="token">Verification token</label>
+        <input
+          id="token"
+          name="token"
+          type="text"
+          placeholder="Paste the verification token"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        Verify email
+      </button>
+    </form>
+  </div>
+</section>

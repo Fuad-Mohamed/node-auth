@@ -1,0 +1,7 @@
+<% if (typeof flash !== 'undefined' && flash && flash.length) { %>
+  <div class="flash-container">
+    <% flash.forEach((msg) => { %>
+      <div class="flash-message <%= msg.type || 'info' %>"><%= msg.message %></div>
+    <% }) %>
+  </div>
+<% } %>

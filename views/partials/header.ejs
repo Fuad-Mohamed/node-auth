@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="container">
+    <div class="brand-wrap">
+      <a href="/" class="brand">Advanced Auth</a>
+    </div>
+    <div class="header-actions">
+      <% if (user) { %>
+        <span class="user-pill"><%= user.email || user.name %></span>
+        <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+      <% } else { %>
+        <a href="/login" class="btn btn-secondary">Login</a>
+        <a href="/register" class="btn btn-primary">Register</a>
+      <% } %>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+<% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+  <div class="error-box">
+    <ul>
+      <% errors.forEach((err) => { %>
+        <li><%= err %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

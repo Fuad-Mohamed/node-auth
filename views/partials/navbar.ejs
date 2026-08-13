@@ -1,0 +1,12 @@
+<nav class="top-nav">
+  <div class="container nav-inner">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/profile">Profile</a></li>
+      <% if (user && user.role === 'admin') { %>
+        <li><a href="/admin">Admin</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>

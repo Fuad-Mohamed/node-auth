@@ -1,0 +1,51 @@
+<section class="auth-panel">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="muted">Login to continue to your account</p>
+
+    <form action="/auth/login" method="POST" class="auth-form">
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+
+      <div class="form-row between">
+        <label class="checkbox-row">
+          <input type="checkbox" name="remember" />
+          <span>Remember me</span>
+        </label>
+        <a href="/forgot-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Login</button>
+    </form>
+
+    <div class="auth-divider"><span>or continue with</span></div>
+
+    <div class="auth-actions">
+      <a href="/auth/google" class="btn btn-outline btn-block">Google</a>
+    </div>
+
+    <p class="switch-copy">
+      Need an account?
+      <a href="/register">Create one</a>
+    </p>
+  </div>
+</section>

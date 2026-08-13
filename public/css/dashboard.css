@@ -1,0 +1,7 @@
+.dashboard-wrap {
+  padding-top: 8px;
+}
+
+.profile-card {
+  width: min(640px, 100%);
+}
